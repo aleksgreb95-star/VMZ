@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВМЗ - Волгоградский магниевый завод | Добыча бишофита и продукция на его основе</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #1e3a8a;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #1e3a8a, #3b82f6);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e40af;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        /* Шапка */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(30, 58, 138, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-left: 10px;
+        }
+
+        .logo-accent {
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .header-contacts {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .phone {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1e40af;
+            text-decoration: none;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+
+        .phone:hover {
+            color: #3b82f6;
+        }
+
+        .work-time {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #1e3a8a;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 999;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .mobile-nav-links a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .mobile-contacts {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* Главный экран */
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.85), rgba(59, 130, 246, 0.8)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero .container {
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e2e8f0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Преимущества */
+        .features {
+            background: white;
+            position: relative;
+        }
+
+        .features:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 Q500,80 1000,0 L1000,100 L0,100 Z" fill="%23f1f5f9"/></svg>');
+            background-size: 100% auto;
+            background-repeat: no-repeat;
+            background-position: top;
+            z-index: 0;
+        }
+
+        .features .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 40px 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(30, 58, 138, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #3b82f6;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #1e40af;
+        }
+
+        /* О компании */
+        .about-section {
+            background: #f1f5f9;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            text-align: left;
+        }
+
+        .about-content h2:after {
+            margin: 15px 0 0;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e40af;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .about-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Что такое бишофит */
+        .bishofit-section {
+            background: white;
+        }
+
+        .bishofit-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .bishofit-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        .bishofit-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .bishofit-properties {
+            margin-top: 30px;
+        }
+
+        .property-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .property-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .property-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Продукция */
+        .products {
+            background: #f1f5f9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(30, 58, 138, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        .product-image {
+            height: 220px;
+            background: #e2e8f0;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.7), rgba(59, 130, 246, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #64748b;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .product-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Применение */
+        .application {
+            background: white;
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .application-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .application-item:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.1);
+        }
+
+        .application-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #1e40af;
+        }
+
+        /* Этапы работы */
+        .steps {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .steps:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%);
+            border-radius: 50%;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-item {
+            text-align: center;
+            padding: 0 15px;
+            flex: 1;
+            max-width: 200px;
+            position: relative;
+        }
+
+        .step-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #3b82f6, #93c5fd);
+            z-index: 0;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Форма */
+        .cta-form {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.9)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-form h2 {
+            color: white;
+        }
+
+        .cta-form h2:after {
+            background: linear-gradient(to right, #93c5fd, #dbeafe);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-container h3 {
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        /* Футер */
+        footer {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #93c5fd;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about, .bishofit-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-content h2, .bishofit-content h2 {
+                text-align: center;
+            }
+            
+            .about-content h2:after, .bishofit-content h2:after {
+                margin: 15px auto 0;
+            }
+            
+            .steps-container {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .step-item:not(:last-child):after {
+                display: none;
+            }
+            
+            .step-item {
+                max-width: 170px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Мобильное меню */
+            .nav-links, .header-contacts {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .header-container {
+                padding: 12px 20px;
+            }
+            
+            /* Герой секция */
+            .hero {
+                padding: 140px 0 80px;
+                margin-top: 70px;
+                min-height: auto;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+                margin-bottom: 15px;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 16px 24px;
+            }
+            
+            /* Секции */
+            section {
+                padding: 60px 0;
+            }
+            
+            h2 {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            /* Статистика */
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+                margin-top: 25px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            /* Форма */
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .form-container {
+                padding: 25px 20px;
+            }
+            
+            /* Футер */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .features-grid, .products-grid, .application-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .feature-item, .product-card, .application-item {
+                padding: 25px 15px;
+            }
+            
+            .feature-icon, .application-icon {
+                font-size: 2.5rem;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+            
+            .step-item {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .step-number {
+                width: 70px;
+                height: 70px;
+                font-size: 1.5rem;
+            }
+            
+            .form-container {
+                padding: 20px 15px;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 12px;
+            }
+            
+            .mobile-nav-links a {
+                font-size: 1.3rem;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            .feature-item, .product-card, .application-item {
+                padding: 20px 12px;
+            }
+            
+            .product-image {
+                height: 180px;
+            }
+        }
+
+        /* Улучшения для очень высоких экранов */
+        @media (min-height: 1000px) and (min-width: 1200px) {
+            .hero {
+                min-height: 70vh;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-text">ВМЗ <span class="logo-accent">Волгоград</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <div class="nav-links">
+                <a href="#about">О компании</a>
+                <a href="#bishofit">О бишофите</a>
+                <a href="#products">Продукция</a>
+                <a href="#application">Применение</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+            <div class="header-contacts">
+                <a href="tel:+78442760090" class="phone">+7 (8442) 76-00-90</a>
+                <div class="work-time">Пн-Пт: 8:00-17:00</div>
+            </div>
+        </div>
+        
+        <!-- Мобильное меню -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-links">
+                <a href="#about" class="mobile-nav-link">О компании</a>
+                <a href="#bishofit" class="mobile-nav-link">О бишофите</a>
+                <a href="#products" class="mobile-nav-link">Продукция</a>
+                <a href="#application" class="mobile-nav-link">Применение</a>
+                <a href="#contacts" class="mobile-nav-link">Контакты</a>
+            </div>
+            <div class="mobile-contacts">
+                <a href="tel:+78442760090" class="phone" style="font-size: 1.3rem; color: #1e40af;">+7 (8442) 76-00-90</a>
+                <div class="work-time">Пн-Пт: 8:00-17:00</div>
+                <a href="#form" class="btn" style="margin-top: 20px;">Сделать заказ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <h1>Волгоградский магниевый завод</h1>
+            <p>Ведущий производитель бишофита и продукции на его основе. Уникальные природные ресурсы и современные методы переработки.</p>
+            <div class="hero-buttons">
+                <a href="#form" class="btn">Получить консультацию</a>
+                <a href="#products" class="btn btn-secondary">Смотреть продукцию</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🏭</div>
+                    <h3>Уникальное месторождение</h3>
+                    <p>Единственное в России промышленное месторождение бишофита</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Современные технологии</h3>
+                    <p>Современные методы добычи и переработки бишофита</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌿</div>
+                    <h3>Натуральный продукт</h3>
+                    <p>100% природный бишофит без химических добавок</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📦</div>
+                    <h3>Широкий ассортимент</h3>
+                    <p>Применяется в различных сферах от строительства до сельского хозяйства</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section class="about-section" id="about">
+        <div class="container about">
+            <div class="about-content">
+                <h2>О компании</h2>
+                <p>Волгоградский магниевый завод — уникальное в России предприятие, осуществляющее промышленную добычу и переработку природного бишофита.</p>
+                <p>Основанный в 2007 году, завод разрабатывает уникальное месторождение бишофита, расположенное под землей, на глубине 1500 метров. Это одно из крупнейших месторождений в мире.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">лет на рынке</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">вида продукции</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">Клиенты по всей  </span>
+                        <span class="stat-number"> России и СНГ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Производство ВМЗ">
+            </div>
+        </div>
+    </section>
+
+    <!-- Что такое бишофит -->
+    <section class="bishofit-section" id="bishofit">
+        <div class="container">
+            <h2>Что такое бишофит?</h2>
+            <div class="bishofit-content">
+                <div class="bishofit-info">
+                    <p>Бишофит — природный минерал, хлорид магния, который добывается путем размытия природной водой пластов соли, залегающих глубоко под землей. Назван в честь немецкого геолога Густава Бишофа.</p>
+                    <p>Волгоградское месторождение бишофита является одним из крупнейших в мире. Пласты соли залегают на глубине 1500 метров и имеют уникальный химический состав.</p>
+                    <div class="bishofit-properties">
+                        <h3>Полезные свойства бишофита:</h3>
+                        <ul class="property-list">
+                            <li>Оказывает противовоспалительное действие</li>
+                            <li>Обезболивающий эффект</li>
+                            <li>Стимулирует кровообращение</li>
+                            <li>Способствует нормализации обмена веществ</li>
+                            <li>Способствует укреплению костной ткани</li>
+                            <li>Способствует регенерации кожных покровов</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bishofit-image">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Бишофит">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Продукция -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Наша продукция</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="product-overlay">
+                            <a href="#form" class="btn">Заказать</a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Рассол природного бишофита</h3>
+                        <p>Натуральный концентрат бишофита </p>
+                        <ul class="product-features">
+                            <li>Для приготовления ванн</li>
+                            <li>Для компрессов и аппликаций</li>
+                            <li>Для изготовления косметики</li>
+                            <li>Высокая степень очистки</li>
+                        </ul>
+                        <a href="#form" class="btn btn-secondary" style="width: 100%;">Запросить КП</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="product-overlay">
+                            <a href="#form" class="btn">Заказать</a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Косметика с бишофитом</h3>
+                        <p>Кремы, гели и бальзамы на основе натурального бишофита</p>
+                        <ul class="product-features">
+                            <li>Крем-бальзамы для суставов</li>
+                            <li>Гели для душа и ванн</li>
+                            <li>Косметика для ухода за кожей</li>
+                            <li>Натуральный состав</li>
+                        </ul>
+                        <a href="#form" class="btn btn-secondary" style="width: 100%;">Запросить КП</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="product-overlay">
+                            <a href="#form" class="btn">Заказать</a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Промышленный бишофит</h3>
+                        <p>Бишофит для технического применения в различных отраслях</p>
+                        <ul class="product-features">
+                            <li>Для нефтегазовой промышленности</li>
+                            <li>Для строительной индустрии</li>
+                            <li>Для сельского хозяйства</li>
+                            <li>Для производства удобрений</li>
+                        </ul>
+                        <a href="#form" class="btn btn-secondary" style="width: 100%;">Запросить КП</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Применение -->
+    <section class="application" id="application">
+        <div class="container">
+            <h2>Применение бишофита</h2>
+            <div class="application-grid">
+                <div class="application-item">
+                    <div class="application-icon">🏥</div>
+                    <h3>Медицина</h3>
+                    <p>Лечение заболеваний опорно-двигательного аппарата, нервной системы и кожных заболеваний</p>
+                </div>
+                <div class="application-item">
+                    <div class="application-icon">💆</div>
+                    <h3>Косметология</h3>
+                    <p>Омолаживающие и восстанавливающие процедуры, уход за кожей и волосами</p>
+                </div>
+                <div class="application-item">
+                    <div class="application-icon">🏗️</div>
+                    <h3>Промышленность</h3>
+                    <p>Производство магния, цементов, антифризов и других технических продуктов</p>
+                </div>
+                <div class="application-item">
+                    <div class="application-icon">🌱</div>
+                    <h3>Сельское хозяйство</h3>
+                    <p>Производство удобрений и кормовых добавок для животных</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этапы работы -->
+    <section class="steps" id="steps">
+        <div class="container">
+            <h2>Как мы работаем</h2>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Заявка</h3>
+                    <p>Вы оставляете заявку на сайте или по телефону</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Консультация</h3>
+                    <p>Наш специалист связывается с вами для уточнения деталей</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Расчет</h3>
+                    <p>Подготовка коммерческого предложения в течение 2 часов</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h3>Договор</h3>
+                    <p>Заключение договора и согласование условий поставки</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <h3>Отгрузка</h3>
+                    <p>Отгрузка продукции и доставка до клиента</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма -->
+    <section class="cta-form" id="form">
+        <div class="container">
+            <h2>Готовы сделать заказ?</h2>
+            <p style="margin-bottom: 40px; font-size: 1.2rem;">Получите консультацию специалиста и расчет стоимости!</p>
+            <div class="form-container">
+                <h3>Оставьте заявку</h3>
+                <form id="mainForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Ваш телефон *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Ваш e-mail</label>
+                            <input type="email" id="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Компания</label>
+                            <input type="text" id="company">
+                        </div>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="product">Интересующая продукция</label>
+                        <select id="product">
+                            <option value="">Выберите продукцию</option>
+                            <option value="concentrate">Бишофит концентрат</option>
+                            <option value="cosmetics">Косметика с бишофитом</option>
+                            <option value="industrial">Промышленный бишофит</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-full">
+                        <label for="message">Комментарий к заказу</label>
+                        <textarea id="message" placeholder="Укажите необходимые объемы, сроки и другие детали"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Отправить запрос</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><strong>Адрес:</strong> 400005, г. Волгоград, ул. Землячки, 86</p>
+                    <p><strong>Телефон:</strong> <a href="tel:+78442760090">+7 (8442) 76-00-90</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:info@vmz-vlg.ru">info@vmz-vlg.ru</a></p>
+                    <p><strong>Режим работы:</strong> Пн-Пт: 8:00-17:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Продукция</h3>
+                    <a href="#products">Бишофит концентрат</a>
+                    <a href="#products">Косметика с бишофитом</a>
+                    <a href="#products">Промышленный бишофит</a>
+                    <a href="#products">Специальные продукты</a>
+                </div>
+                <div class="footer-section">
+                    <h3>О компании</h3>
+                    <a href="#about">О заводе</a>
+                    <a href="#bishofit">О бишофите</a>
+                    <a href="#application">Применение</a>
+                    <a href="#form">Сделать заказ</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <p>Подписывайтесь на наши страницы в социальных сетях</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">VK</a>
+                        <a href="#" class="social-link">TG</a>
+                        <a href="#" class="social-link">YT</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ВМЗ Волгоград. Все права защищены.</p>
+                <p><a href="#">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Обработка формы
+        document.getElementById('mainForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // Фиксация шапки при скролле
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(30, 58, 138, 0.15)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 15px rgba(30, 58, 138, 0.1)';
+            }
+        });
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за элементами для анимации
+        document.querySelectorAll('.feature-item, .product-card, .application-item, .step-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Закрытие мобильного меню при клике вне его области
+        document.addEventListener('click', function(e) {
+            if (mobileNav.classList.contains('active') && 
+                !mobileNav.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target)) {
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Оптимизация для мобильных устройств - предотвращение масштабирования при фокусе на инпутах
+        document.addEventListener('DOMContentLoaded', function() {
+            let viewport = document.querySelector('meta[name="viewport"]');
+            
+            window.addEventListener('focusin', function() {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, user-scalable=no');
+            });
+            
+            window.addEventListener('focusout', function() {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, user-scalable=yes');
+            });
+        });
+    </script>
+</body>
+</html>
